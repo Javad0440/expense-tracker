@@ -1,0 +1,65 @@
+from src.application.repositories.transaction_repository import TransactionRepository
+from src.domain.transaction import Transaction, TransactionType
+from decimal import Decimal
+from datetime import datetime
+import json
+
+
+class JsonTransactionRepository(TransactionRepository):
+    def add(self, transaction):
+        pass
+
+    def get(self, transaction_id):
+        pass
+
+    def get_all(self):
+        pass
+
+    def delete(self, transaction_id):
+        pass
+
+    @staticmethod
+    def transaction_to_dict(transaction):
+        if transaction.tr_type == TransactionType.INCOME:
+            temp_tr_type = 'income'
+        elif transaction.tr_type == TransactionType.EXPENSE:
+            temp_tr_type = 'expense'
+
+        dictdata = {
+            "id": transaction.id,
+            "tr_type": temp_tr_type,
+            "amount": str(transaction.amount),
+            "category": transaction.category,
+            "description": transaction.description,
+            "date": transaction.date.isoformat()
+        }
+        return dictdata
+
+    @staticmethod
+    def dict_to_transaction(dictdata):
+        if dictdata['tr_type'] == 'income':
+            temp_tr_type = TransactionType.INCOME
+        elif dictdata['tr_type'] == 'expense':
+            temp_tr_type = TransactionType.EXPENSE
+
+        transaction = Transaction(
+            dictdata['id'],
+            temp_tr_type,
+            Decimal(dictdata['amount']),
+            dictdata['category'],
+            dictdata['description'],
+            datetime.fromisoformat(dictdata['date'])
+        )
+        return transaction
+
+    def _save(self, listdata, path='data/db.json'):
+        with open(path, 'w') as f:
+            json.dump(listdata, f)
+
+    def _load(self, path='data/db.json'):
+        try:
+            with open(path, 'r') as f:
+                listdata = json.load(f)
+        except FileNotFoundError:
+            listdata = []
+        return listdata

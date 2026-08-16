@@ -15,15 +15,14 @@ def test_transaction():
     assert transaction.date == datetime(2023, 6, 1)
 
 
-def test_transaction_invalid_id():
+@pytest.mark.parametrize('invalid_id', [
+    -1,
+    0,
+    'ssdewq'
+])
+def test_invalid_id(invalid_id):
     with pytest.raises(ValueError):
-        Transaction(-1, TransactionType.INCOME, Decimal("1000"),
-                    "Salary", "Monthly salary", datetime(2023, 6, 1))
-    with pytest.raises(ValueError):
-        Transaction(0, TransactionType.INCOME, Decimal("1000"),
-                    "Salary", "Monthly salary", datetime(2023, 6, 1))
-    with pytest.raises(ValueError):
-        Transaction('dcjdk', TransactionType.INCOME, Decimal("1000"),
+        Transaction(invalid_id, TransactionType.INCOME, Decimal("1000"),
                     "Salary", "Monthly salary", datetime(2023, 6, 1))
 
 
@@ -36,22 +35,24 @@ def test_transaction_TransactionType():
                     "Monthly salary", datetime(2023, 6, 1))
 
 
-def test_amount():
+@pytest.mark.parametrize('invalid_amount', [
+    Decimal(-1000),
+    4.026256
+])
+def test_amount(invalid_amount):
     with pytest.raises(ValueError):
-        Transaction(1, TransactionType.INCOME, Decimal("-1000"),
+        Transaction(1, TransactionType.INCOME, invalid_amount,
                     "Salary", "Monthly salary", datetime(2023, 6, 1))
-    with pytest.raises(ValueError):
-        Transaction(1, TransactionType.INCOME, 4.00254, "Salary",
-                    "Monthly salary", datetime(2023, 6, 1))
 
 
-def test_category():
+@pytest.mark.parametrize("invalid_category", [
+    "",
+    "     "
+])
+def test_category(invalid_category):
     with pytest.raises(ValueError):
         Transaction(1, TransactionType.INCOME, Decimal("1000"),
-                    "", "Monthly salary", datetime(2023, 6, 1))
-    with pytest.raises(ValueError):
-        Transaction(1, TransactionType.INCOME, Decimal("1000"),
-                    "     ", "Monthly salary", datetime(2023, 6, 1))
+                    invalid_category, "Monthly salary", datetime(2023, 6, 1))
 
 
 def test_description():
