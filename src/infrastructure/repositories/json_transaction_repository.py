@@ -31,7 +31,11 @@ class JsonTransactionRepository(TransactionRepository):
                 raise ValueError('this transaction id not exist')
 
     def get_all(self):
-        pass
+        listdict = self._load()
+        listtransaction = []
+        for dictdata in listdict:
+            listtransaction.append(self.dict_to_transaction(dictdata))
+        return listtransaction
 
     def delete(self, transaction_id):
         pass

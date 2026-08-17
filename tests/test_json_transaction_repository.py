@@ -121,29 +121,65 @@ def test_add_duplicate_id(tmp_path):
     assert repo._load()[0] == repo.transaction_to_dict(transaction)
     assert repo._load()[1] == repo.transaction_to_dict(transaction1)
 
-    def test_get(tmp_path):
-        path = tmp_path / "test.json"
-        repo = JsonTransactionRepository(path)
-        transaction = Transaction(1, TransactionType.EXPENSE, Decimal(
-            1000), "Salary", "Monthly salary", datetime(2023, 6, 1))
-        transaction1 = Transaction(2, TransactionType.EXPENSE, Decimal(
-            1000), "Salary", "Monthly salary", datetime(2023, 6, 1))
-        transaction2 = Transaction(3, TransactionType.EXPENSE, Decimal(
-            1000), "Salary", "Monthly salary", datetime(2023, 6, 1))
-        repo.add(transaction)
-        repo.add(transaction1)
-        repo.add(transaction2)
-        ans1 = repo.get(1)
-        assert ans1.id == transaction.id
-        assert ans1.tr_type == transaction.tr_type
-        assert ans1.amount == transaction.amount
-        assert ans1.category == transaction.category
-        assert ans1.description == transaction.description
-        assert ans1.date == transaction.date
-        assert repo.get(2).id == transaction1.id
-        assert repo.get(3).id == transaction2.id
-        with pytest.raises(ValueError):
-            repo.get(4)
 
-        with pytest.raises(ValueError):
-            repo.get("dcksvji")
+def test_get(tmp_path):
+    path = tmp_path / "test.json"
+    repo = JsonTransactionRepository(path)
+    transaction = Transaction(1, TransactionType.EXPENSE, Decimal(
+        1000), "Salary", "Monthly salary", datetime(2023, 6, 1))
+    transaction1 = Transaction(2, TransactionType.EXPENSE, Decimal(
+        1000), "Salary", "Monthly salary", datetime(2023, 6, 1))
+    transaction2 = Transaction(3, TransactionType.EXPENSE, Decimal(
+        1000), "Salary", "Monthly salary", datetime(2023, 6, 1))
+    repo.add(transaction)
+    repo.add(transaction1)
+    repo.add(transaction2)
+    ans1 = repo.get(1)
+    assert ans1.id == transaction.id
+    assert ans1.tr_type == transaction.tr_type
+    assert ans1.amount == transaction.amount
+    assert ans1.category == transaction.category
+    assert ans1.description == transaction.description
+    assert ans1.date == transaction.date
+    assert repo.get(2).id == transaction1.id
+    assert repo.get(3).id == transaction2.id
+    with pytest.raises(ValueError):
+        repo.get(4)
+
+    with pytest.raises(ValueError):
+        repo.get("dcksvji")
+
+
+def test_get_all(tmp_path):
+    path = tmp_path / "test.json"
+    repo = JsonTransactionRepository(path)
+    assert repo.get_all() == []
+    transaction = Transaction(1, TransactionType.EXPENSE, Decimal(
+        1000), "Salary", "Monthly salary", datetime(2023, 6, 1))
+    transaction1 = Transaction(2, TransactionType.EXPENSE, Decimal(
+        1000), "Salary", "Monthly salary", datetime(2023, 6, 1))
+    transaction2 = Transaction(3, TransactionType.EXPENSE, Decimal(
+        1000), "Salary", "Monthly salary", datetime(2023, 6, 1))
+    assert repo.get_all() == []
+    repo.add(transaction)
+    repo.add(transaction1)
+    repo.add(transaction2)
+    anslist = repo.get_all()
+    assert anslist[0].id == transaction.id
+    assert anslist[0].tr_type == transaction.tr_type
+    assert anslist[0].amount == transaction.amount
+    assert anslist[0].category == transaction.category
+    assert anslist[0].description == transaction.description
+    assert anslist[0].date == transaction.date
+    assert anslist[1].id == transaction1.id
+    assert anslist[1].tr_type == transaction1.tr_type
+    assert anslist[1].amount == transaction1.amount
+    assert anslist[1].category == transaction1.category
+    assert anslist[1].description == transaction1.description
+    assert anslist[1].date == transaction1.date
+    assert anslist[2].id == transaction2.id
+    assert anslist[2].tr_type == transaction2.tr_type
+    assert anslist[2].amount == transaction2.amount
+    assert anslist[2].category == transaction2.category
+    assert anslist[2].description == transaction2.description
+    assert anslist[2].date == transaction2.date
