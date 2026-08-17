@@ -58,14 +58,16 @@ def test_go_back():
     assert transaction1.date == transaction.date
 
 
-def test_load():
-    repo = JsonTransactionRepository()
-    data = repo._load('temp/test.json')
+def test_load(tmp_path):
+    path = tmp_path / "test.json"
+    repo = JsonTransactionRepository(path)
+    data = repo._load()
     assert data == []
 
 
-def test_load_save():
-    repo = JsonTransactionRepository()
+def test_load_save(tmp_path):
+    path = tmp_path / "test.json"
+    repo = JsonTransactionRepository(path)
     dictdata = {
         "id": 2,
         "tr_type": 'income',
@@ -74,6 +76,47 @@ def test_load_save():
         "description": 'daily food',
         "date": '2023-06-09T00:00:00'
     }
-    repo._save([dictdata], 'temp/test.json')
-    data = repo._load('temp/test.json')
+    repo._save([dictdata])
+    data = repo._load()
     assert data == [dictdata]
+
+
+def test_add(tmp_path):
+    path = tmp_path / "test.json"
+    repo = JsonTransactionRepository(path)
+    transaction = Transaction(1, TransactionType.EXPENSE, Decimal(
+        1000), "Salary", "Monthly salary", datetime(2023, 6, 1))
+    repo.add(transaction)
+    assert repo._load()[0] == repo.transaction_to_dict(transaction)
+
+
+def test_add_to_existing_data(tmp_path):
+    path = tmp_path / "test.json"
+    repo = JsonTransactionRepository(path)
+    transaction = Transaction(1, TransactionType.EXPENSE, Decimal(
+        1000), "Salary", "Monthly salary", datetime(2023, 6, 1))
+    transaction1 = Transaction(2, TransactionType.EXPENSE, Decimal(
+        1000), "Salary", "Monthly salary", datetime(2023, 6, 1))
+    transaction2 = Transaction(3, TransactionType.EXPENSE, Decimal(
+        1000), "Salary", "Monthly salary", datetime(2023, 6, 1))
+    repo.add(transaction)
+    repo.add(transaction1)
+    repo.add(transaction2)
+    assert repo._load()[2] == repo.transaction_to_dict(transaction2)
+
+
+def test_add_duplicate_id(tmp_path):
+    path = tmp_path / "test.json"
+    repo = JsonTransactionRepository(path)
+    transaction = Transaction(1, TransactionType.EXPENSE, Decimal(
+        1000), "Salary", "Monthly salary", datetime(2023, 6, 1))
+    transaction1 = Transaction(2, TransactionType.EXPENSE, Decimal(
+        1000), "Salary", "Monthly salary", datetime(2023, 6, 1))
+    transaction2 = Transaction(2, TransactionType.EXPENSE, Decimal(
+        1000), "Salary", "Monthly salary", datetime(2023, 6, 1))
+    repo.add(transaction)
+    repo.add(transaction1)
+    with pytest.raises(ValueError):
+        repo.add(transaction2)
+    assert repo._load()[0] == repo.transaction_to_dict(transaction)
+    assert repo._load()[1] == repo.transaction_to_dict(transaction1)

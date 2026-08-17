@@ -6,8 +6,17 @@ import json
 
 
 class JsonTransactionRepository(TransactionRepository):
+    def __init__(self, path='data/db.json'):
+        self.path = path
+
     def add(self, transaction):
-        pass
+        listdata = self._load()
+        existing_ids = [i['id'] for i in listdata]
+        if transaction.id in existing_ids:
+            raise ValueError('Transaction Already Exists')
+        else:
+            listdata.append(self.transaction_to_dict(transaction))
+            self._save(listdata)
 
     def get(self, transaction_id):
         pass
@@ -52,13 +61,13 @@ class JsonTransactionRepository(TransactionRepository):
         )
         return transaction
 
-    def _save(self, listdata, path='data/db.json'):
-        with open(path, 'w') as f:
+    def _save(self, listdata):
+        with open(self.path, 'w') as f:
             json.dump(listdata, f)
 
-    def _load(self, path='data/db.json'):
+    def _load(self):
         try:
-            with open(path, 'r') as f:
+            with open(self.path, 'r') as f:
                 listdata = json.load(f)
         except FileNotFoundError:
             listdata = []
