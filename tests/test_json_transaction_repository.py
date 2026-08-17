@@ -120,3 +120,30 @@ def test_add_duplicate_id(tmp_path):
         repo.add(transaction2)
     assert repo._load()[0] == repo.transaction_to_dict(transaction)
     assert repo._load()[1] == repo.transaction_to_dict(transaction1)
+
+    def test_get(tmp_path):
+        path = tmp_path / "test.json"
+        repo = JsonTransactionRepository(path)
+        transaction = Transaction(1, TransactionType.EXPENSE, Decimal(
+            1000), "Salary", "Monthly salary", datetime(2023, 6, 1))
+        transaction1 = Transaction(2, TransactionType.EXPENSE, Decimal(
+            1000), "Salary", "Monthly salary", datetime(2023, 6, 1))
+        transaction2 = Transaction(3, TransactionType.EXPENSE, Decimal(
+            1000), "Salary", "Monthly salary", datetime(2023, 6, 1))
+        repo.add(transaction)
+        repo.add(transaction1)
+        repo.add(transaction2)
+        ans1 = repo.get(1)
+        assert ans1.id == transaction.id
+        assert ans1.tr_type == transaction.tr_type
+        assert ans1.amount == transaction.amount
+        assert ans1.category == transaction.category
+        assert ans1.description == transaction.description
+        assert ans1.date == transaction.date
+        assert repo.get(2).id == transaction1.id
+        assert repo.get(3).id == transaction2.id
+        with pytest.raises(ValueError):
+            repo.get(4)
+
+        with pytest.raises(ValueError):
+            repo.get("dcksvji")

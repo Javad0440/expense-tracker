@@ -19,7 +19,16 @@ class JsonTransactionRepository(TransactionRepository):
             self._save(listdata)
 
     def get(self, transaction_id):
-        pass
+        if not isinstance(transaction_id, int):
+            raise ValueError('transaction_id must be integer')
+        else:
+            listdata = self._load()
+            existing_ids = [i['id'] for i in listdata]
+            if transaction_id in existing_ids:
+                index = existing_ids.index(transaction_id)
+                return self.dict_to_transaction(listdata[index])
+            else:
+                raise ValueError('this transaction id not exist')
 
     def get_all(self):
         pass
