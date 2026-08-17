@@ -38,7 +38,16 @@ class JsonTransactionRepository(TransactionRepository):
         return listtransaction
 
     def delete(self, transaction_id):
-        pass
+        if not isinstance(transaction_id, int) or transaction_id <= 0:
+            raise ValueError('transaction_id must be a positive integer')
+        listdata = self._load()
+        existing_ids = [i['id'] for i in listdata]
+        if transaction_id in existing_ids:
+            index = existing_ids.index(transaction_id)
+            listdata.pop(index)
+            self._save(listdata)
+        else:
+            raise ValueError('this transaction id not exist')
 
     @staticmethod
     def transaction_to_dict(transaction):

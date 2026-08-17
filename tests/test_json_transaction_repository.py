@@ -183,3 +183,31 @@ def test_get_all(tmp_path):
     assert anslist[2].category == transaction2.category
     assert anslist[2].description == transaction2.description
     assert anslist[2].date == transaction2.date
+
+
+def test_delete(tmp_path):
+    path = tmp_path / "test.json"
+    repo = JsonTransactionRepository(path)
+    with pytest.raises(ValueError):
+        repo.delete(-1)
+    with pytest.raises(ValueError):
+        repo.delete(0)
+
+    transaction = Transaction(1, TransactionType.EXPENSE, Decimal(
+        1000), "Salary", "Monthly salary", datetime(2023, 6, 1))
+    transaction1 = Transaction(2, TransactionType.EXPENSE, Decimal(
+        1000), "Salary", "Monthly salary", datetime(2023, 6, 1))
+    transaction2 = Transaction(3, TransactionType.EXPENSE, Decimal(
+        1000), "Salary", "Monthly salary", datetime(2023, 6, 1))
+    repo.add(transaction)
+    repo.add(transaction1)
+    repo.add(transaction2)
+    repo.delete(2)
+    anslist = repo.get_all()
+    assert anslist[0].id == transaction.id
+    assert anslist[1].id == transaction2.id
+    with pytest.raises(ValueError):
+        repo.delete(4)
+
+    with pytest.raises(ValueError):
+        repo.delete("dcksvji")
