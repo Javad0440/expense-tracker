@@ -16,8 +16,7 @@ def home_page():
 5. Exit""")
     while True:
         try:
-            temp = int(input())
-            break
+            return int(input())
         except ValueError:
             print("❌ Invalid input. Please enter a number between 1 and 5.")
 
@@ -107,11 +106,13 @@ def get_all_show(transactions):
     1     Income    1000      Salary
     2     Expense   250       Food
     3     Expense   100       Transport"""
-
-    print(f"{'ID':<5}{'Type':<10}{'Amount':<10}{'Category':<15}{'Date':<20}")
-    print("-" * 80)
-    for transaction in transactions:
-        print(f"{transaction.id:<5}{transaction.tr_type.value:<10}{transaction.amount:<10}{transaction.category:<15}{transaction.date:<20}")
+    if not transactions:
+        print("No transactions found.")
+    else:
+        print(f"{'ID':<5}{'Type':<10}{'Amount':<10}{'Category':<15}{'Date':<20}")
+        print("-" * 80)
+        for transaction in transactions:
+            print(f"{transaction.id:<5}{transaction.tr_type.value:<10}{transaction.amount:<10}{transaction.category:<15}{transaction.date:<20}")
 
 
 def delete_transaction_input():
@@ -135,7 +136,7 @@ def delete_transaction_result(transaction):
         print(f"✅ Transaction with ID {transaction.id} has been deleted.")
 
 
-def add_transaction_resulte(transaction):
+def show_add_result(transaction):
     if transaction is None:
         print("❌ Transaction with this ID already exists.")
     else:

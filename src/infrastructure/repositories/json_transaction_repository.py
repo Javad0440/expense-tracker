@@ -15,7 +15,8 @@ class JsonTransactionRepository(TransactionRepository):
         if transaction.id in existing_ids:
             raise ValueError('Transaction Already Exists')
         else:
-            listdata.append(self.transaction_to_dict(transaction))
+            temp = self.transaction_to_dict(transaction)
+            listdata.append(temp)
             self._save(listdata)
 
     def get(self, transaction_id):
