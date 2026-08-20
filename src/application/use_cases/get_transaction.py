@@ -4,7 +4,8 @@ from src.application.repositories.transaction_repository import TransactionRepos
 
 class GetTransaction():
     def __init__(self, repository: TransactionRepository):
-        self.reository = repository
+        self.repository = repository
 
     def execute(self, transaction_id):
         transaction = self.repository.get(transaction_id)
+        return transaction
