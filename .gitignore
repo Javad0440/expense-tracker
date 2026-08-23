@@ -1,10 +1,23 @@
+# Virtual environment
 venv/
+
+# Python cache
 __pycache__/
-*.pyc
-data/db.json
-temp/
-logs/app.log
-*.log
+*.py[cod]
+
+# Environment variables
 .env
-htmlcov/
+
+# Logs
+*.log
+logs/
+
+# Coverage
 .coverage
+htmlcov/
+
+# Temporary files
+temp/
+
+# Database
+data/db.json
