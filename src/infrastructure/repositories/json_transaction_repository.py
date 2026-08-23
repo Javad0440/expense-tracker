@@ -1,6 +1,7 @@
 from src.application.repositories.transaction_repository import TransactionRepository
 from src.domain.transaction import Transaction, TransactionType
 from src.application.exceptions.custom_exceptions import DuplicateTransactionError, TransactionNotFoundError
+from src.config.setting import DATABASE_PATH
 from decimal import Decimal
 from datetime import datetime
 import json
@@ -10,7 +11,7 @@ logger = logging.getLogger(__name__)
 
 
 class JsonTransactionRepository(TransactionRepository):
-    def __init__(self, path='data/db.json'):
+    def __init__(self, path=DATABASE_PATH):
         self.path = path
 
     def add(self, transaction):

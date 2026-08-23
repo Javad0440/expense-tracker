@@ -1,0 +1,84 @@
+[33mcommit b0fba5cc907ca7b72ae69b2cfd8a1fcbf2361735[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m
+Author: Javad <Javad.zeanaly@gmail.com>
+Date:   Sun Aug 23 19:11:33 2026 +0330
+
+    refactor: extract Cli handlers from main loop
+    chore: ignore application logs
+
+[33mcommit a1f3755c469416ea0de10063f8c6e162ae337472[m
+Author: Javad <Javad.zeanaly@gmail.com>
+Date:   Sun Aug 23 17:35:02 2026 +0330
+
+    feat:add custom exceptions
+
+[33mcommit 914b79e26fdb20eb7c9a6b908015abccaea03819[m
+Author: Javad <Javad.zeanaly@gmail.com>
+Date:   Sun Aug 23 16:31:28 2026 +0330
+
+    feat:add logging and improve error handling
+
+[33mcommit a201a80192aaa134050381ceab5452fa27253530[m
+Author: Javad <Javad.zeanaly@gmail.com>
+Date:   Sat Aug 22 01:33:14 2026 +0330
+
+    test: add use case tests using fake transaction repository
+
+[33mcommit 2b5f94b0550cb8a2cb3ff64fb09b45b24cae20ba[m
+Author: Javad <Javad.zeanaly@gmail.com>
+Date:   Thu Aug 20 14:13:21 2026 +0330
+
+    feat: add cli interface and connect application flow
+
+[33mcommit 4876135cab3cd07f5892af75670ec66bcd2212bb[m
+Author: Javad <Javad.zeanaly@gmail.com>
+Date:   Thu Aug 20 13:28:19 2026 +0330
+
+    feat: implement cli input and output handlers
+
+[33mcommit 85658dbdcaa2034e56f05e6471c2ac9dfafba242[m
+Author: Javad <Javad.zeanaly@gmail.com>
+Date:   Wed Aug 19 00:16:07 2026 +0330
+
+    add transaction CRUD use cases
+
+[33mcommit e4e950bb655c12e22a1e2975341fde19042dbe79[m
+Author: Javad <Javad.zeanaly@gmail.com>
+Date:   Mon Aug 17 15:28:47 2026 +0330
+
+    feat:implement transaction delete
+
+[33mcommit c8bc1496c24a946de4ff5ec5b6d62905ac2cb593[m
+Author: Javad <Javad.zeanaly@gmail.com>
+Date:   Mon Aug 17 13:08:19 2026 +0330
+
+    feat: implement get all transactions
+
+[33mcommit 2021c8bd72cea595f0ac0d85231961ccc42d06e9[m
+Author: Javad <Javad.zeanaly@gmail.com>
+Date:   Mon Aug 17 12:50:38 2026 +0330
+
+    feat:implement transaction retrieval
+
+[33mcommit e95ba2644afbbfc806b8b7970e1cfdf4f7a654f6[m
+Author: Javad <Javad.zeanaly@gmail.com>
+Date:   Mon Aug 17 08:03:58 2026 +0330
+
+    feat: implement transaction add to JSON repository
+
+[33mcommit f48309d28eb2462af2065b1983e6b5b3b0898581[m
+Author: Javad <Javad.zeanaly@gmail.com>
+Date:   Mon Aug 17 00:41:17 2026 +0330
+
+    feat: add JSON transaction repository with serialization
+
+[33mcommit a0133b1396e6394c74f35c219a0b651eb76df851[m
+Author: Javad <Javad.zeanaly@gmail.com>
+Date:   Sun Aug 16 01:35:02 2026 +0330
+
+    Add transaction entity and validation tests
+
+[33mcommit 79150df29cb8b17e7be5d6b53f955f95bff575d3[m
+Author: Javad <Javad.zeanaly@gmail.com>
+Date:   Sat Aug 15 16:01:58 2026 +0330
+
+    Initial project setup

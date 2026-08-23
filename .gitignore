@@ -1,3 +1,5 @@
 data/db.json
 temp/
 logs/app.log
+*.log
+.env
