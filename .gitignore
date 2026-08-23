@@ -1,5 +1,10 @@
+venv/
+__pycache__/
+*.pyc
 data/db.json
 temp/
 logs/app.log
 *.log
 .env
+htmlcov/
+.coverage
