@@ -3,6 +3,9 @@ from src.domain.transaction import Transaction, TransactionType
 from decimal import Decimal
 from datetime import datetime
 import json
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 class JsonTransactionRepository(TransactionRepository):
@@ -13,6 +16,7 @@ class JsonTransactionRepository(TransactionRepository):
         listdata = self._load()
         existing_ids = [i['id'] for i in listdata]
         if transaction.id in existing_ids:
+            logger.warning(f"Transaction already exists id={transaction.id}")
             raise ValueError('Transaction Already Exists')
         else:
             temp = self.transaction_to_dict(transaction)
@@ -21,6 +25,7 @@ class JsonTransactionRepository(TransactionRepository):
 
     def get(self, transaction_id):
         if not isinstance(transaction_id, int):
+            logger.warning(f"transaction_id must be integer")
             raise ValueError('transaction_id must be integer')
         else:
             listdata = self._load()
@@ -29,6 +34,8 @@ class JsonTransactionRepository(TransactionRepository):
                 index = existing_ids.index(transaction_id)
                 return self.dict_to_transaction(listdata[index])
             else:
+                logger.warning(
+                    f"this transaction id not exist id={transaction_id}")
                 raise ValueError('this transaction id not exist')
 
     def get_all(self):
@@ -40,6 +47,7 @@ class JsonTransactionRepository(TransactionRepository):
 
     def delete(self, transaction_id):
         if not isinstance(transaction_id, int) or transaction_id <= 0:
+            logger.warning(f"transaction_id must be a positive integer")
             raise ValueError('transaction_id must be a positive integer')
         listdata = self._load()
         existing_ids = [i['id'] for i in listdata]
@@ -48,6 +56,8 @@ class JsonTransactionRepository(TransactionRepository):
             listdata.pop(index)
             self._save(listdata)
         else:
+            logger.warning(
+                f"this transaction id not exist id={transaction_id}")
             raise ValueError('this transaction id not exist')
 
     @staticmethod
@@ -92,6 +102,6 @@ class JsonTransactionRepository(TransactionRepository):
         try:
             with open(self.path, 'r') as f:
                 listdata = json.load(f)
-        except FileNotFoundError:
+        except (FileNotFoundError, json.JSONDecodeError):
             listdata = []
         return listdata

@@ -1,12 +1,14 @@
 from src.infrastructure.repositories.json_transaction_repository import JsonTransactionRepository
 from src.application.use_cases import create_transaction, get_all_transactions, get_transaction, delete_transaction
-from src.presentation.cli import cli
-
+from src.presentation import cli
+from src.config.logging_config import setup_logging
 repo = JsonTransactionRepository()
 create = create_transaction.CreateTransaction(repo)
 get = get_transaction.GetTransaction(repo)
 get_all = get_all_transactions.GetAllTransactions(repo)
 dele = delete_transaction.DeleteTransaction(repo)
+
+setup_logging()
 
 
 def show_error(message):
@@ -27,27 +29,33 @@ while True:
         except ValueError as e:
             show_error(e)
             continue
-        cli.show_add_result()(transaction)
+        cli.show_add_result(transaction)
     elif choice == 2:
-        id = cli.get_transaction_input()
-        try:
-            transaction = get.execute(id)
-            cli.get_show(transaction)
-        except ValueError as e:
-            show_error(e)
+        while True:
+            id = cli.get_transaction_input()
+            if id == 0:
+                break
+            try:
+                transaction = get.execute(id)
+                cli.get_show(transaction)
+                break
+            except ValueError as e:
+                show_error(e)
     elif choice == 3:
         transactions_list = get_all.execute()
         cli.get_all_show(transactions_list)
     elif choice == 4:
-        id = cli.delete_transaction_input()
-        if id == 0:
-            print("Delete operation canceled.")
-            continue
-        try:
-            dele.execute(id)
-            cli.delete_transaction_resulte()
-        except ValueError as e:
-            show_error(e)
+        while True:
+            id = cli.delete_transaction_input()
+            if id == 0:
+                print("Delete operation canceled.")
+                break
+            try:
+                dele.execute(id)
+                cli.delete_transaction_result()
+                break
+            except ValueError as e:
+                show_error(e)
     elif choice == 5:
         print("Exiting the application. Goodbye!")
         break

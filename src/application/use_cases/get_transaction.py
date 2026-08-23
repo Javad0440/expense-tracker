@@ -1,5 +1,8 @@
 from src.domain.transaction import Transaction
 from src.application.repositories.transaction_repository import TransactionRepository
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 class GetTransaction():
@@ -8,4 +11,5 @@ class GetTransaction():
 
     def execute(self, transaction_id):
         transaction = self.repository.get(transaction_id)
+        logger.info(f"Transaction retrieved successfully id={transaction.id}")
         return transaction

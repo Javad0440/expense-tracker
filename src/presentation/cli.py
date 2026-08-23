@@ -82,7 +82,7 @@ def get_transaction_input():
     while True:
         try:
             temp = int(input())
-            if temp <= 0:
+            if temp < 0:
                 raise ValueError
             return temp
         except ValueError:

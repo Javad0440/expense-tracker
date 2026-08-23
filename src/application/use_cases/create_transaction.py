@@ -1,5 +1,8 @@
 from src.domain.transaction import Transaction
 from src.application.repositories.transaction_repository import TransactionRepository
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 class CreateTransaction:
@@ -10,4 +13,5 @@ class CreateTransaction:
         transaction = Transaction(
             id, tr_type, amount, category, description, date)
         self.repository.add(transaction)
+        logger.info(f"Transaction created successfully id={transaction.id}")
         return transaction
