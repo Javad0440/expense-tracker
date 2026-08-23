@@ -1,5 +1,6 @@
 from src.application.repositories.transaction_repository import TransactionRepository
 from src.domain.transaction import Transaction, TransactionType
+from src.application.exceptions.custom_exceptions import DuplicateTransactionError, TransactionNotFoundError
 from decimal import Decimal
 from datetime import datetime
 import json
@@ -17,7 +18,7 @@ class JsonTransactionRepository(TransactionRepository):
         existing_ids = [i['id'] for i in listdata]
         if transaction.id in existing_ids:
             logger.warning(f"Transaction already exists id={transaction.id}")
-            raise ValueError('Transaction Already Exists')
+            raise DuplicateTransactionError('Transaction Already Exists')
         else:
             temp = self.transaction_to_dict(transaction)
             listdata.append(temp)
@@ -36,7 +37,7 @@ class JsonTransactionRepository(TransactionRepository):
             else:
                 logger.warning(
                     f"this transaction id not exist id={transaction_id}")
-                raise ValueError('this transaction id not exist')
+                raise TransactionNotFoundError('this transaction id not exist')
 
     def get_all(self):
         listdict = self._load()
@@ -58,7 +59,7 @@ class JsonTransactionRepository(TransactionRepository):
         else:
             logger.warning(
                 f"this transaction id not exist id={transaction_id}")
-            raise ValueError('this transaction id not exist')
+            raise TransactionNotFoundError('this transaction id not exist')
 
     @staticmethod
     def transaction_to_dict(transaction):

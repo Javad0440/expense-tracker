@@ -1,6 +1,7 @@
 import pytest
 from src.domain.transaction import Transaction, TransactionType
 from src.infrastructure.repositories.json_transaction_repository import JsonTransactionRepository
+from src.application.exceptions.custom_exceptions import DuplicateTransactionError, TransactionNotFoundError
 from decimal import Decimal
 from datetime import datetime
 
@@ -116,7 +117,7 @@ def test_add_duplicate_id(tmp_path):
         1000), "Salary", "Monthly salary", datetime(2023, 6, 1))
     repo.add(transaction)
     repo.add(transaction1)
-    with pytest.raises(ValueError):
+    with pytest.raises(DuplicateTransactionError):
         repo.add(transaction2)
     assert repo._load()[0] == repo.transaction_to_dict(transaction)
     assert repo._load()[1] == repo.transaction_to_dict(transaction1)
@@ -143,7 +144,7 @@ def test_get(tmp_path):
     assert ans1.date == transaction.date
     assert repo.get(2).id == transaction1.id
     assert repo.get(3).id == transaction2.id
-    with pytest.raises(ValueError):
+    with pytest.raises(TransactionNotFoundError):
         repo.get(4)
 
     with pytest.raises(ValueError):

@@ -16,3 +16,7 @@
 2026-08-23 16:28 - WARNING - src.infrastructure.repositories.json_transaction_repository - this transaction id not exist id=6
 2026-08-23 16:28 - WARNING - src.infrastructure.repositories.json_transaction_repository - this transaction id not exist id=6
 2026-08-23 16:28 - WARNING - src.infrastructure.repositories.json_transaction_repository - this transaction id not exist id=99
+2026-08-23 17:29 - WARNING - src.infrastructure.repositories.json_transaction_repository - this transaction id not exist id=5
+2026-08-23 17:30 - WARNING - src.infrastructure.repositories.json_transaction_repository - this transaction id not exist id=5
+2026-08-23 17:30 - WARNING - src.infrastructure.repositories.json_transaction_repository - this transaction id not exist id=5
+2026-08-23 17:32 - WARNING - src.infrastructure.repositories.json_transaction_repository - Transaction already exists id=1
